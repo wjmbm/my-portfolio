@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 — 独立游戏开发者</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 双背景层：日落（底层）+ 冰雪（顶层，JS 切换） -->
+<div class="bg-layer bg-sunset"></div>
+<div class="bg-layer bg-ice" id="bgIce"></div>
+
+<!-- 视频弹窗 -->
+<div class="modal-overlay" id="videoModal" onclick="closeModal(event)">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeVideoModal()">&#10005;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- 幻灯片弹窗 -->
+<div class="slideshow-modal" id="slideshowModal">
+  <div class="slideshow-inner">
+    <button class="ss-close" id="ssClose">&#10005;</button>
+    <div class="slideshow-img-wrap">
+      <button class="ss-arrow prev" id="ssPrev" aria-label="上一张">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8a898" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <img id="ssMainImg" src="" alt="">
+      <button class="ss-arrow next" id="ssNext" aria-label="下一张">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8a898" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="ss-counter"><span id="ssCurrent">1</span> / <span id="ssTotal">1</span></div>
+    <div class="ss-thumbs" id="ssThumbs"></div>
+  </div>
+</div>
+
+<!-- BGM 播放器 -->
+<audio id="bgmAudio" loop preload="auto" src="bgm/Kevin Penkin - After.Howl.mp3"></audio>
+<div class="bgm-player" id="bgmPlayer">
+  <button class="bgm-toggle" id="bgmToggle" aria-label="播放/暂停音乐">
+    <div class="bgm-bars" id="bgmBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </button>
+  <div class="bgm-info">
+    <div class="bgm-label">BGM</div>
+    <div class="bgm-track">After.Howl</div>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- ====== 导航 ====== -->
+  <nav id="mainNav">
+    <a href="#home" class="nav-logo">05</a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active" data-section="home">首页</a></li>
+      <li><a href="#works" data-section="works">作品集</a></li>
+      <li><a href="#devlog" data-section="devlog">开发日志</a></li>
+      <li><a href="#about" data-section="about">关于</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!--                     SECTION: HOME                             -->
+  <!-- ============================================================ -->
+  <section id="home">
+
+    <!-- Hero -->
+    <div class="hero">
+      <span class="hero-badge fade-in-up">独立游戏开发者 · AI创作者</span>
+      <h1 class="hero-title fade-in-up delay-1">
+        用AI重新定义<br>
+        <span class="accent-word">独立游戏开发</span>
+      </h1>
+      <p class="hero-desc fade-in-up delay-2">
+        从立项到上线再到登榜，以零代码、纯AI美术条件独立完成游戏全流程。<br>
+        累计游玩超6万，登上 TapTap 双端总榜。
+      </p>
+      <div class="hero-cta fade-in-up delay-3">
+        <a href="#works" class="btn btn-primary">浏览作品</a>
+        <a href="#devlog" class="btn btn-outline">阅读日志</a>
+      </div>
+    </div>
+
+    <!-- 统计 -->
+    <div class="stats fade-in-up delay-4">
+      <div class="stat-item">
+        <div class="stat-num" id="countPlayers">6</div>
+        <div class="stat-label">万+ 累计游玩</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="countProjects">10</div>
+        <div class="stat-label">+ 参与项目</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="countWords">200</div>
+        <div class="stat-label">万+ 原创文字</div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================ -->
+  <!--                     SECTION: WORKS                            -->
+  <!-- ============================================================ -->
+  <section id="works">
+    <div class="section container">
+      <div class="section-header reveal">
+        <div class="section-tag">Portfolio</div>
+        <h2 class="section-title">游戏作品</h2>
+        <p class="section-sub">每一款作品都凝聚了无数个日夜的热情与创意</p>
+      </div>
+      <div class="card-grid">
+
+        <!-- 神明模拟：我于万界之上 -->
+        <div class="card reveal">
+          <div class="card-media" onclick="openVideoModal('local', 'assets/god_sim_video.mp4')">
+            <img src="assets/god_sim_cover.png" alt="神明模拟：我于万界之上">
+            <span class="genre-tag">策略模拟</span>
+            <div class="play-overlay"><div class="play-btn"><div class="play-icon"></div></div></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">神明模拟：我于万界之上</h3>
+            <p class="card-desc">扮演万界之上的神明，操控星系运转与文明兴衰。每一个决定都将影响无数世界的命运走向。</p>
+            <div class="tags"><span class="tag">策略</span><span class="tag">模拟</span><span class="tag">Roguelike</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-meta">2026年 · 个人作品</span>
+            <div class="card-links">
+              <a href="#" class="link-btn" onclick="openVideoModal('local', 'assets/god_sim_video.mp4'); return false;">视频</a>
+              <a href="https://www.taptap.cn/app/842659?os=pc" class="link-btn primary" target="_blank" rel="noopener">TapTap</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 星落引力局 -->
+        <div class="card reveal">
+          <div class="card-media" onclick="openVideoModal('local', 'assets/starfall_video.mp4')">
+            <img src="assets/starfall_cover.png" alt="星落引力局">
+            <span class="genre-tag">卡牌塔防</span>
+            <div class="play-overlay"><div class="play-btn"><div class="play-icon"></div></div></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">星落引力局</h3>
+            <p class="card-desc">在引力棋盘上部署角色，运用策略击退入侵者。融合卡牌构筑与塔防元素，每局都是全新挑战。</p>
+            <div class="tags"><span class="tag">卡牌</span><span class="tag">塔防</span><span class="tag">策略</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-meta">2026年 · 个人作品</span>
+            <div class="card-links">
+              <a href="#" class="link-btn" onclick="openVideoModal('local', 'assets/starfall_video.mp4'); return false;">视频</a>
+              <a href="https://creator.seasungame.com/management-ai-works/#/contest-zone/2054381965506908160" class="link-btn primary" target="_blank" rel="noopener">参赛页面</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 虚环之璃：魔女进化序列 -->
+        <div class="card reveal">
+          <div class="card-media" onclick="openSlideshow('witch')" style="cursor:pointer;">
+            <img src="assets/witch_cover.png" alt="虚环之璃：魔女进化序列">
+            <span class="genre-tag">RPG</span>
+            <div class="play-overlay">
+              <div class="play-btn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="9" height="9" rx="1"/><rect x="13" y="2" width="9" height="9" rx="1"/><rect x="2" y="13" width="9" height="9" rx="1"/><rect x="13" y="13" width="9" height="9" rx="1"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">虚环之璃：魔女进化序列</h3>
+            <p class="card-desc">在虚环世界中收集魔女，通过进化序列解锁全新形态与能力。探索神秘时钟背后的真相。</p>
+            <div class="tags"><span class="tag">RPG</span><span class="tag">收集</span><span class="tag">进化</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-meta">2025年 · 开发中</span>
+            <div class="card-links">
+              <a href="#" class="link-btn" onclick="openSlideshow('witch'); return false;">图集</a>
+              <a class="link-btn primary disabled">开发中</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 虚环之璃：伪人安保亭 -->
+        <div class="card reveal">
+          <div class="card-media" onclick="openVideoModal('local', 'assets/imposter_video.mp4')">
+            <img src="assets/imposter_cover.png" alt="虚环之璃：伪人安保亭">
+            <span class="genre-tag">恐怖解谜</span>
+            <div class="play-overlay"><div class="play-btn"><div class="play-icon"></div></div></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">虚环之璃：伪人安保亭</h3>
+            <p class="card-desc">深夜值守安保亭，辨别来访者是真人还是伪装的怪物。赛博朋克风格的心理恐怖解谜体验。</p>
+            <div class="tags"><span class="tag">恐怖</span><span class="tag">解谜</span><span class="tag">赛博朋克</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-meta">2026年 · 个人作品</span>
+            <div class="card-links">
+              <a href="#" class="link-btn" onclick="openVideoModal('local', 'assets/imposter_video.mp4'); return false;">视频</a>
+              <a href="https://www.taptap.cn/app/828698?os=pc" class="link-btn primary" target="_blank" rel="noopener">TapTap</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 虚环之璃：终末弹刃 -->
+        <div class="card reveal">
+          <div class="card-media" onclick="openVideoModal('local', 'assets/blade_video.mp4')">
+            <img src="assets/blade_cover.png" alt="虚环之璃：终末弹刃">
+            <span class="genre-tag">弹幕射击</span>
+            <div class="play-overlay"><div class="play-btn"><div class="play-icon"></div></div></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">虚环之璃：终末弹刃</h3>
+            <p class="card-desc">冰晶洞窟中的弹幕射击冒险，操控角色在密集的弹幕中寻找生存之道。终末时刻，唯有刀刃能开辟前路。</p>
+            <div class="tags"><span class="tag">弹幕</span><span class="tag">射击</span><span class="tag">动作</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="card-meta">2026年 · 个人作品</span>
+            <div class="card-links">
+              <a href="#" class="link-btn" onclick="openVideoModal('local', 'assets/blade_video.mp4'); return false;">视频</a>
+              <a class="link-btn primary disabled">暂未发布</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!--                     SECTION: DEVLOG                           -->
+  <!-- ============================================================ -->
+  <section id="devlog">
+    <div class="section container">
+      <div class="section-header reveal">
+        <div class="section-tag">Devlog</div>
+        <h2 class="section-title">开发心流与制作思路</h2>
+        <p class="section-sub">记录创作过程中的思考、决策与反思</p>
+      </div>
+
+      <!-- 制作思路概览 -->
+      <div class="insight-grid">
+        <div class="insight-card reveal">
+          <h3>AI美术工作流：从实验到准商业</h3>
+          <p>融合 Stable Diffusion、ComfyUI、BananaPro、Midjourney 等工具构建完整的美术生产管线。被官方社区评为"纯AI美术达到准商业水准效果"，AI不仅是工具，更是创作方式的革新。</p>
+        </div>
+        <div class="insight-card reveal">
+          <h3>一周极限：从立项到登榜</h3>
+          <p>以零代码、纯AI美术条件，单人一周内完成策划、美术、音效、社群运营全流程。两款游戏先后成功登上 TapTap 安卓/iOS 双端总榜，验证了"AI+个人开发者"的可行性。</p>
+        </div>
+        <div class="insight-card reveal">
+          <h3>世界观先行：200万字创作反哺游戏</h3>
+          <p>拥有200万字+原创内容创作经验，实现五位数商业化营收。成熟的世界观搭建与全场景文案能力，让每款游戏都拥有完整而自洽的故事内核。</p>
+        </div>
+        <div class="insight-card reveal">
+          <h3>玩家社区洞察：68w播放背后的方法论</h3>
+          <p>垂直内容账号累计68w+播放、1w+精准粉丝，深耕游戏玩家社区生态。精准把握玩家偏好、舆论倾向与内容雷点，为项目内容决策与舆情防控提供支撑。</p>
+        </div>
+        <div class="insight-card reveal">
+          <h3>全栈Solo：一个人完成一款游戏的完整路径</h3>
+          <p>深度把控项目立项、世界观搭建、剧情文案、美术风格确认、资源制作流、账号运营及协作沟通。每一个环节都亲力亲为，练就了完整的游戏开发视野。</p>
+        </div>
+        <div class="insight-card reveal">
+          <h3>从个人到行业：十余款项目的经验沉淀</h3>
+          <p>先后参与十余款游戏项目开发，涵盖大中小型项目。横跨个人独立开发、独立团队协作与公司项目，熟悉美术资源策划与管理的全流程。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 开发日志时间线 -->
+    <div class="section container">
+      <div class="section-header reveal">
+        <div class="section-tag">Chronicles</div>
+        <h2 class="section-title">开发日志</h2>
+        <p class="section-sub">按时间顺序记录的开发历程</p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2022年</div>
+          <div class="timeline-title">文案创作起步</div>
+          <div class="timeline-content">
+            <p>开始积累原创内容创作经验，逐步建立世界观搭建与文案策划能力。从零到一的过程虽然漫长，但为后来的游戏开发打下了坚实的内容基础。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2025年</div>
+          <div class="timeline-title">魔女进化序列立项</div>
+          <div class="timeline-content">
+            <p>虚环之璃系列开发正式启动，探索收集+进化的RPG玩法方向。这是系列IP最早的一作，承载了对世界观和角色体系的初步构想。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2025年</div>
+          <div class="timeline-title">社区运营体系建立</div>
+          <div class="timeline-content">
+            <p>垂直内容账号累计播放达到68w+，精准粉丝突破1w+。在运营过程中逐步形成了成熟的社区方法论——理解玩家、产出内容、沉淀口碑。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2025年</div>
+          <div class="timeline-title">AI美术工作流成熟</div>
+          <div class="timeline-content">
+            <p>融合SD、ComfyUI、MJ等多工具，形成可落地的AI美术生产管线。被官方社区评为"纯AI美术达到准商业水准效果"，AI工具从实验阶段正式进入项目实战。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2026年</div>
+          <div class="timeline-title">《神明模拟：我于万界之上》上线 TapTap</div>
+          <div class="timeline-content">
+            <p>零代码、纯AI美术，单人一周内完成策划、美术、音效、运营全流程。成功登上 TapTap 安卓/iOS 双端总榜，累计游玩人数超6万。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2026年</div>
+          <div class="timeline-title">《虚环之璃：伪人安保亭》上线</div>
+          <div class="timeline-content">
+            <p>同样以零代码+纯AI美术条件独立完成。赛博朋克风格的心理恐怖解谜体验，在 TapTap 平台发布后获得玩家关注与好评。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2026年</div>
+          <div class="timeline-title">星落引力局 & 终末弹刃</div>
+          <div class="timeline-content">
+            <p>持续拓展虚环之璃IP宇宙，探索不同玩法品类。卡牌塔防、弹幕射击——每一次尝试都在验证AI辅助开发的边界与可能性。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================ -->
+  <!--                     SECTION: ABOUT                            -->
+  <!-- ============================================================ -->
+  <section id="about">
+    <div class="section container">
+      <div class="section-header reveal">
+        <div class="section-tag">About</div>
+        <h2 class="section-title">关于我</h2>
+        <p class="section-sub">美术资源策划 · 独立游戏开发者</p>
+      </div>
+
+      <div class="about-card reveal">
+        <div class="about-avatar">05</div>
+        <div class="about-info">
+          <div class="about-name">05</div>
+          <div class="about-role">美术资源策划 / 独立游戏开发者</div>
+          <p class="about-bio">
+            资深美术资源策划与独立游戏开发者，先后参与十余款游戏项目开发，涵盖个人独立开发、独立团队及公司项目。利用AI技术以零代码条件独立完成多款游戏并成功上线，累计游玩超6万，登上 TapTap 双端总榜。拥有200万字+原创内容创作经验，深耕玩家社区生态，具备完整的游戏开发视野与美术资源管理能力。
+          </p>
+          <div class="skill-chips">
+            <span class="skill-chip">Stable Diffusion</span>
+            <span class="skill-chip">ComfyUI</span>
+            <span class="skill-chip">Midjourney</span>
+            <span class="skill-chip">世界观搭建</span>
+            <span class="skill-chip">文案策划</span>
+            <span class="skill-chip">社区运营</span>
+            <span class="skill-chip">美术资源管理</span>
+            <span class="skill-chip">游戏策划</span>
+            <span class="skill-chip">玩家调研</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section container">
+      <div class="section-header reveal">
+        <div class="section-tag">Contact</div>
+        <h2 class="section-title">与我联系</h2>
+        <p class="section-sub">欢迎交流合作，一起探索游戏的无限可能</p>
+      </div>
+      <div class="contact-grid reveal">
+        <a href="https://wpa.qq.com/msgrd?v=3&uin=941487122&site=qq&menu=yes" class="contact-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 13.27c-.18.28-.56.37-.84.2-2.3-1.41-5.2-1.73-8.62-.95-.32.08-.63-.12-.7-.43-.08-.32.12-.63.43-.7 3.72-.85 6.92-.49 9.44 1.08.29.17.38.56.2.84l.09-.04zm1.23-2.72c-.22.35-.69.46-1.04.24-2.64-1.62-6.65-2.09-9.77-1.14-.39.12-.8-.1-.92-.48-.12-.39.1-.8.48-.92 3.52-1.07 7.93-.55 10.89 1.28.35.22.46.69.24 1.04l.12-.02zm.11-2.83c-3.16-1.88-8.37-2.05-11.38-1.13-.47.14-.96-.12-1.1-.58-.14-.47.12-.96.58-1.1 3.4-1.03 9.07-.84 12.66 1.28.43.25.57.8.32 1.22-.25.43-.8.57-1.22.32l.14-.01z"/></svg>
+          QQ: 941487122
+        </a>
+        <a href="javascript:void(0)" class="contact-link" onclick="copyToClipboard('wjmbm6')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm3.2 4.127c-1.88-.1-3.74.395-5.14 1.557-1.685 1.4-2.467 3.58-1.578 6.092.613 1.729 2.053 3.163 3.865 3.789a8.623 8.623 0 0 0 2.456.35c.693 0 1.369-.1 2.007-.3a.527.527 0 0 1 .458.067l1.246.7a.226.226 0 0 0 .108.035.187.187 0 0 0 .19-.19.472.472 0 0 0-.032-.14l-.255-.97a.385.385 0 0 1 .14-.434C20.53 18.952 21.476 17.23 21.476 15.3c0-3.083-3.053-5.182-6.678-5.182zm-2.37 2.87c.418 0 .757.344.757.768a.763.763 0 0 1-.757.768.763.763 0 0 1-.757-.768c0-.424.339-.768.757-.768zm4.74 0c.418 0 .757.344.757.768a.763.763 0 0 1-.757.768.763.763 0 0 1-.757-.768c0-.424.339-.768.757-.768z"/></svg>
+          微信: wjmbm6
+        </a>
+        <a href="https://www.taptap.cn/user/0" class="contact-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          TapTap
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>05 · 独立游戏开发者</p>
+    <p style="margin-top: 6px; font-size: 12px;">&copy; 2026 · 所有作品版权所有</p>
+  </footer>
+
+</div>
+
+<!-- Toast 提示 -->
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  /* ====== 复制到剪贴板 ====== */
+  window.copyToClipboard = function(text) {
+    navigator.clipboard.writeText(text).then(function() {
+      showToast('已复制: ' + text);
+    }).catch(function() {
+      // fallback
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('已复制: ' + text);
+    });
+  };
+
+  /* ====== Toast 提示 ====== */
+  window.showToast = function(msg) {
+    var toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 2000);
+  };
+
+  /* ====== 滚动进场动画 ====== */
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        setTimeout(function() { entry.target.classList.add('visible'); }, (entry.target.dataset.delay || 0) * 80);
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(function(el, i) { el.dataset.delay = i % 6; revealObs.observe(el); });
+
+  /* ====== 视频弹窗 ====== */
+  window.openVideoModal = function(type, src) {
+    var modal = document.getElementById('videoModal');
+    var content = document.getElementById('modalContent');
+    if (type === 'youtube') {
+      content.innerHTML = '<iframe src="https://www.youtube.com/embed/' + src + '?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    } else if (type === 'bilibili') {
+      content.innerHTML = '<iframe src="https://player.bilibili.com/player.html?bvid=' + src + '&autoplay=1" allowfullscreen></iframe>';
+    } else if (type === 'local') {
+      content.innerHTML = '<video src="' + src + '" controls autoplay style="width:100%;aspect-ratio:16/9;border-radius:6px;"></video>';
+    }
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeVideoModal = function() {
+    document.getElementById('modalContent').innerHTML = '';
+    document.getElementById('videoModal').classList.remove('active');
+    document.body.style.overflow = '';
+  };
+  window.closeModal = function(e) { if (e.target === document.getElementById('videoModal')) closeVideoModal(); };
+
+  /* ====== 幻灯片系统 ====== */
+  var SLIDESHOWS = {
+    witch: {
+      title: '虚环之璃：魔女进化序列',
+      images: [
+        'assets/witch_cover.png',
+        'assets/witch_1.png',
+        'assets/witch_2.png',
+        'assets/witch_3.png',
+        'assets/witch_4.png',
+        'assets/witch_5.png',
+      ]
+    }
+  };
+
+  var ssImages = [];
+  var ssCurrent = 0;
+
+  window.openSlideshow = function(key) {
+    var data = SLIDESHOWS[key];
+    if (!data) return;
+    ssImages = data.images;
+    ssCurrent = 0;
+
+    var modal = document.getElementById('slideshowModal');
+    var mainImg = document.getElementById('ssMainImg');
+    var thumbsEl = document.getElementById('ssThumbs');
+    var totalEl = document.getElementById('ssTotal');
+
+    totalEl.textContent = ssImages.length;
+    mainImg.src = ssImages[0];
+    mainImg.alt = data.title + ' 截图 1';
+
+    thumbsEl.innerHTML = '';
+    ssImages.forEach(function(src, i) {
+      var img = document.createElement('img');
+      img.src = src;
+      img.className = 'ss-thumb' + (i === 0 ? ' active' : '');
+      img.alt = '截图 ' + (i + 1);
+      img.onclick = function() { goToSlide(i); };
+      thumbsEl.appendChild(img);
+    });
+
+    updateSSCounter();
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  function goToSlide(index) {
+    var mainImg = document.getElementById('ssMainImg');
+    mainImg.classList.add('fade-out');
+    setTimeout(function() {
+      ssCurrent = (index + ssImages.length) % ssImages.length;
+      mainImg.src = ssImages[ssCurrent];
+      mainImg.alt = '截图 ' + (ssCurrent + 1);
+      mainImg.classList.remove('fade-out');
+      updateSSCounter();
+      updateSSThumbs();
+    }, 200);
+  }
+
+  function updateSSCounter() {
+    document.getElementById('ssCurrent').textContent = ssCurrent + 1;
+  }
+
+  function updateSSThumbs() {
+    var thumbs = document.querySelectorAll('.ss-thumb');
+    thumbs.forEach(function(t, i) { t.classList.toggle('active', i === ssCurrent); });
+  }
+
+  function closeSlideshowModal() {
+    document.getElementById('slideshowModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('ssPrev').onclick = function() { goToSlide(ssCurrent - 1); };
+  document.getElementById('ssNext').onclick = function() { goToSlide(ssCurrent + 1); };
+  document.getElementById('ssClose').onclick = closeSlideshowModal;
+  document.getElementById('slideshowModal').addEventListener('click', function(e) {
+    if (e.target === document.getElementById('slideshowModal')) closeSlideshowModal();
+  });
+
+  /* ====== 键盘控制 ====== */
+  document.addEventListener('keydown', function(e) {
+    var ssModal = document.getElementById('slideshowModal');
+    if (ssModal.classList.contains('active')) {
+      if (e.key === 'ArrowLeft') goToSlide(ssCurrent - 1);
+      else if (e.key === 'ArrowRight') goToSlide(ssCurrent + 1);
+      else if (e.key === 'Escape') closeSlideshowModal();
+    } else {
+      if (e.key === 'Escape') closeVideoModal();
+    }
+  });
+
+  /* ====== 导航高亮 + 背景切换 ====== */
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-links a[data-section]');
+  var bgIce = document.getElementById('bgIce');
+  var mainNav = document.getElementById('mainNav');
+  var bgmPlayer = document.getElementById('bgmPlayer');
+
+  function updateActiveSection() {
+    var scrollPos = window.scrollY + 120;
+    var activeId = 'home';
+
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= scrollPos) {
+        activeId = sections[i].id;
+      }
+    }
+
+    navLinks.forEach(function(link) {
+      link.classList.toggle('active', link.dataset.section === activeId);
+    });
+
+    var isIce = activeId === 'devlog' || activeId === 'about';
+    bgIce.classList.toggle('visible', isIce);
+    mainNav.classList.toggle('ice-active', isIce);
+    bgmPlayer.classList.toggle('ice-active', isIce);
+  }
+
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+  updateActiveSection();
+
+  /* ====== 数字动画 ====== */
+  function animateCount(el, target, suffix) {
+    var current = 0;
+    var step = Math.max(1, Math.ceil(target / 40));
+    var timer = setInterval(function() {
+      current = Math.min(current + step, target);
+      el.textContent = current + (suffix || '');
+      if (current >= target) clearInterval(timer);
+    }, 40);
+  }
+  var statsObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var el1 = document.getElementById('countPlayers');
+        var el2 = document.getElementById('countProjects');
+        var el3 = document.getElementById('countWords');
+        if (el1) animateCount(el1, 6, '万+');
+        if (el2) animateCount(el2, 10, '+');
+        if (el3) animateCount(el3, 200, '万+');
+        statsObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  var statsEl = document.querySelector('.stats');
+  if (statsEl) statsObs.observe(statsEl);
+
+  /* ====== BGM 播放器 ====== */
+  var bgmAudio = document.getElementById('bgmAudio');
+  var bgmToggle = document.getElementById('bgmToggle');
+  var bgmBars = document.getElementById('bgmBars');
+  var bgmPlaying = false;
+
+  // 用户首次交互后尝试播放
+  function tryAutoPlay() {
+    if (bgmPlaying) return;
+    bgmAudio.volume = 0.35;
+    var promise = bgmAudio.play();
+    if (promise !== undefined) {
+      promise.then(function() {
+        bgmPlaying = true;
+        bgmToggle.classList.add('playing');
+      }).catch(function() {
+        // 浏览器阻止自动播放，等待用户手动点击
+      });
+    }
+    document.removeEventListener('click', tryAutoPlay);
+    document.removeEventListener('touchstart', tryAutoPlay);
+  }
+  document.addEventListener('click', tryAutoPlay);
+  document.addEventListener('touchstart', tryAutoPlay);
+
+  bgmToggle.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (bgmPlaying) {
+      bgmAudio.pause();
+      bgmPlaying = false;
+      bgmToggle.classList.remove('playing');
+    } else {
+      bgmAudio.volume = 0.35;
+      bgmAudio.play();
+      bgmPlaying = true;
+      bgmToggle.classList.add('playing');
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>

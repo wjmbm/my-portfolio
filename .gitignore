@@ -1,0 +1,5 @@
+.workbuddy/
+项目/
+*.log
+.DS_Store
+Thumbs.db

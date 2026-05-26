@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发日志 — frost and fire</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-layer"></div>
+
+<div class="page-wrap">
+
+  <nav>
+    <a href="index.html" class="nav-logo">DESTINY OF FROST AND FIRE</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="works.html">作品集</a></li>
+      <li><a href="devlog.html" class="active">开发日志</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <div class="page-header-tag">Devlog</div>
+    <h1>开发心流与制作思路</h1>
+    <p>记录创作过程中的思考、决策与反思</p>
+  </header>
+
+  <!-- 制作思路概览 -->
+  <section class="section container" style="padding-top: 0;">
+    <div class="section-header reveal">
+      <div class="section-tag">Design Insights</div>
+      <h2 class="section-title">制作思路</h2>
+      <p class="section-sub">关于游戏设计的核心理念与方法</p>
+    </div>
+    <div class="insight-grid">
+      <div class="insight-card reveal">
+        <h3>机制先行，叙事其后</h3>
+        <p>我始终相信好的游戏首先要有一个有趣的核心机制。在《星际漂移》中，漂移惯性系统是整个体验的基石——只有当玩家在操控飞船时感受到那种独特的物理反馈，后续的关卡设计和敌人才有了意义。</p>
+      </div>
+      <div class="insight-card reveal">
+        <h3>限制即创意</h3>
+        <p>Game Jam 的时间限制反而激发了最大创意。《量子迷宫》最初只是一张纸上的草图，48小时的截止时间迫使我砍掉所有非核心功能，最终留下的才是精华。</p>
+      </div>
+      <div class="insight-card reveal">
+        <h3>迭代比规划更重要</h3>
+        <p>我从未一次性写对过任何系统。星尘传说的战斗系统经历了7次重写，每一次失败都让我更清楚真正需要的是什么。快速原型、快速测试、快速抛弃。</p>
+      </div>
+      <div class="insight-card reveal">
+        <h3>为情感而设计</h3>
+        <p>每个关卡、每段音乐、每个UI动画都应该服务于一种情感。深渊守护者的快节奏不是为了炫技，而是为了制造一种"窒息感"——让玩家真正感受到被围攻的压迫。</p>
+      </div>
+      <div class="insight-card reveal">
+        <h3>美术服从于可读性</h3>
+        <p>无论风格多么独特，玩家必须能一眼看懂画面传达的信息。这是我坚持低饱和度配色和高对比度关键元素的原因——美学与功能性并不矛盾。</p>
+      </div>
+      <div class="insight-card reveal">
+        <h3>单人团队的时间管理</h3>
+        <p>作为 solo developer，最大的挑战不是技术而是时间分配。我的方法是：每个项目设定一个"不可妥协的核心体验"，其他一切都可以削减。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 开发日志时间线 -->
+  <section class="section container">
+    <div class="section-header reveal">
+      <div class="section-tag">Chronicles</div>
+      <h2 class="section-title">开发日志</h2>
+      <p class="section-sub">按时间顺序记录的开发历程</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2024年12月</div>
+        <div class="timeline-title">关于 Roguelike 游戏中的随机性与掌控感平衡</div>
+        <div class="timeline-content">
+          <p>在《星际漂移》的开发过程中，我花了大量时间调试随机生成算法。纯粹的随机会让玩家感到无力，而过于固定的关卡又失去了重玩价值。</p>
+          <p style="margin-top: 10px;">我的解法是将随机范围限制在"可控的 chaos"之中：敌人的出现位置随机，但行为模式固定；道具掉落随机，但每一关保底有一个治疗道具。这种"有约束的随机"让玩家既感到新鲜感，又不会觉得被系统捉弄。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2024年11月</div>
+        <div class="timeline-title">《深渊守护者》连招系统的设计迭代</div>
+        <div class="timeline-content">
+          <p>连招系统的第一个版本是传统的"按键序列触发"，但测试中发现玩家更关注输入本身而非战斗反馈。于是改为"方向+攻击"的组合方式，并加入了命中停帧（hit stop）效果。</p>
+          <p style="margin-top: 10px;">停帧时长只有0.08秒，但正是这细微的停顿让每一次命中都有了重量感。游戏手感往往就藏在这些毫秒级的细节里。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2024年10月</div>
+        <div class="timeline-title">像素美术的取舍：为什么我选择低分辨率</div>
+        <div class="timeline-content">
+          <p>《星尘传说》最初计划采用高清手绘风格，但在原型阶段我意识到那会让作为程序员的我在美术上投入过多时间。转用16x16像素风格后，反而找到了一种独特的视觉语言。</p>
+          <p style="margin-top: 10px;">低分辨率迫使我用更少的像素传达更多信息，这反而锻炼了设计能力。现在回头看，这个"被迫"的选择可能是项目最正确的决定。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2024年8月</div>
+        <div class="timeline-title">Game Jam 48小时：从概念到可玩原型</div>
+        <div class="timeline-content">
+          <p>参加 GMTK Game Jam 的经历让我对"最小可行产品"有了新理解。比赛主题公布后的前4小时是最关键的——不是用来写代码，而是用来画草图、列出核心机制、砍掉边缘想法。</p>
+          <p style="margin-top: 10px;">这次 Jam 我完成了《重力漩涡》的核心翻转机制，虽然最终画面非常简陋，但玩法得到了很好的反馈。验证了"机制比美术更重要"的判断。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2024年5月</div>
+        <div class="timeline-title">从零开始学 Godot：三个月迁移经验</div>
+        <div class="timeline-content">
+          <p>把《星域帝国》从 Unity 迁移到 Godot 的决定最初只是出于好奇，但三个月后我发现 Godot 的节点系统非常适合我这种喜欢快速迭代的开发者。场景即节点的理念让代码组织变得直观。</p>
+          <p style="margin-top: 10px;">当然迁移过程中也踩了不少坑——GDScript 的动态类型在某些时候会导致难以追踪的bug，现在我养成了在关键函数上添加类型注解的习惯。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2023年11月</div>
+        <div class="timeline-title">音效设计中的"减法"哲学</div>
+        <div class="timeline-content">
+          <p>早期版本的游戏总是音效过多——每一步行走、每一次UI交互都有声音。后来学习到"声音留白"的概念，开始刻意减少非必要音效，只在关键反馈点上使用音频。</p>
+          <p style="margin-top: 10px;">结果出乎意料：减少了60%的音效文件后，游戏的沉浸感反而提升了。玩家的注意力不再被分散，重要的音频提示变得更加突出。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2023年9月</div>
+        <div class="timeline-title">第一 commercial 项目的心得</div>
+        <div class="timeline-content">
+          <p>发布第一款面向玩家的游戏比想象中困难得多。Steam 页面、预告片、社区运营——这些"游戏之外"的工作占据了几乎一半的时间。</p>
+          <p style="margin-top: 10px;">最大的教训是：游戏做完只完成了50%。如果你也是独立开发者，请至少预留与开发时间相等的精力来准备发布和市场工作。</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>用代码和像素构建梦想 · frost and fire</p>
+    <p style="margin-top: 6px; font-size: 12px;">© 2026 · 所有作品版权所有</p>
+  </footer>
+
+</div>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), (entry.target.dataset.delay || 0) * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach((el, i) => { el.dataset.delay = i % 6; observer.observe(el); });
+</script>
+
+</body>
+</html>
