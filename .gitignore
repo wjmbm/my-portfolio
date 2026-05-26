@@ -3,3 +3,7 @@
 *.log
 .DS_Store
 Thumbs.db
+assets/starfall_video.mp4
+about.html
+devlog.html
+works.html

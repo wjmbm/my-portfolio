@@ -533,68 +533,14 @@ nav.ice-active .nav-links a.active::after {
   opacity: 0;
   transform: scale(0.85);
   transition: opacity 0.2s, transform 0.2s;
+  padding: 0;
+  border: none;
+  cursor: pointer;
 }
 .card-media:hover .play-btn {
   opacity: 1;
   transform: scale(1);
 }
-.play-icon {
-  width: 0; height: 0;
-  border-left: 16px solid #fff;
-  border-top: 10px solid transparent;
-  border-bottom: 10px solid transparent;
-  margin-left: 3px;
-}
-
-/* ====== Video Modal ====== */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(4, 2, 1, 0.88);
-  backdrop-filter: blur(10px);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s;
-}
-.modal-overlay.active {
-  opacity: 1;
-  pointer-events: all;
-}
-.modal-inner {
-  position: relative;
-  width: 90%;
-  max-width: 880px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #0a0604;
-  border: 1px solid var(--border-subtle);
-}
-.modal-inner iframe,
-.modal-inner video {
-  width: 100%;
-  aspect-ratio: 16/9;
-  display: block;
-  border: none;
-}
-.modal-close {
-  position: absolute;
-  top: 12px; right: 12px;
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-  border: none;
-  color: #fff;
-  font-size: 16px;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  z-index: 10;
-  transition: background 0.2s;
-}
-.modal-close:hover { background: rgba(255,255,255,0.18); }
 
 /* ====== Slideshow Modal ====== */
 .slideshow-modal {
